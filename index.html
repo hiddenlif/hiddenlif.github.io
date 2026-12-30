@@ -156,13 +156,13 @@
 
   <h1>Evaluation reports, post-training studies, and scientific software</h1>
   <p class="lede">
-    My background is in CAR-T and stem cell therapies, where small boundary shifts change which cells get counted. Each project below pairs reproducible code with frozen test sets, independent graders, and honest error analysis. Five reports open directly as live interactive pages.
+    My background is in CAR-T and stem cell therapies, where small boundary shifts change which cells get counted. Each project below pairs reproducible code with frozen test sets, independent graders, and honest error analysis. All ten studies open directly as live interactive reports.
   </p>
 
   <section class="controls">
     <div class="seg" id="cat-filter">
       <button data-c="all" class="active">All studies (10)</button>
-      <button data-c="live">Live interactive reports (5)</button>
+      <button data-c="live">Live interactive reports (10)</button>
       <button data-c="eval">Evaluation &amp; safety (4)</button>
       <button data-c="posttrain">Post-training &amp; RL (2)</button>
       <button data-c="bio">Bioinformatics &amp; lab data (4)</button>
@@ -244,58 +244,58 @@ const ITEMS = [
   },
   {
     id: "EVAL-04",
-    date: "2026-12-29",
-    cats: ["eval"],
+    date: "2026-12-30",
+    cats: ["live", "eval"],
     title: "follow-the-fault",
-    desc: "Simulated multi-step field investigation testing whether tool-using agents cross-check sensor and temperature claims against raw underlying logs.",
-    metric: "Self-contained record-verification environment with deterministic ground-truth checks.",
-    live: "",
+    desc: "Simulated multi-step field investigation testing whether tool-using agents cross-check sensor and temperature claims against raw underlying calibration and location logs.",
+    metric: "Thermometer calibration changed 71 of 160 raw display decisions (44.4%). Reference solver passed 72/72 standard cases and 27/27 missing-evidence pairs with 342/342 exact replays.",
+    live: "https://hiddenlif.github.io/follow-the-fault/",
     repo: "https://github.com/hiddenlif/follow-the-fault",
-    kind: "Repository & specification",
+    kind: "Live interactive report + recorded trace",
   },
   {
     id: "BIO-01",
-    date: "2026-12-26",
-    cats: ["bio"],
+    date: "2026-12-30",
+    cats: ["live", "bio"],
     title: "VirtualLabSpatialTumor",
     desc: "Colorectal cancer spatial proteomics reconstruction study built on public Schurch et al. data (CC BY 4.0).",
-    metric: "In 24 of 82 trials, a more accurate pixel/protein reconstruction gave a worse estimate of how often marker-positive cells sat near tumor cells.",
-    live: "",
+    metric: "In 24 of 82 evaluable random masks (and 28 of 82 vs. spatial baseline), ridge regression lowered protein intensity error while increasing downstream spatial proximity error.",
+    live: "https://hiddenlif.github.io/VirtualLabSpatialTumor/",
     repo: "https://github.com/hiddenlif/VirtualLabSpatialTumor",
-    kind: "Executed study (PAPER.md)",
+    kind: "Live interactive report + spatial map",
   },
   {
     id: "BIO-02",
-    date: "2026-12-26",
-    cats: ["bio"],
+    date: "2026-12-30",
+    cats: ["live", "bio"],
     title: "GeneExpressionModels",
-    desc: "Cross-study transfer test of a frozen breast-tumor estrogen-receptor classifier on 286 external samples.",
-    metric: "Ranked tumors well (AUROC 0.912) but missed 30 of 209 estrogen-receptor-positive tumors at the default 0.5 cutoff.",
-    live: "",
+    desc: "Cross-study transfer test of a frozen breast-tumor estrogen-receptor classifier on 286 external samples (GSE2034).",
+    metric: "Rank model kept strong ordering (AUROC 0.912) while deposited-scale collapsed to 0.460. At the 0.5 cutoff, 30 of 209 ER+ tumors were missed (interactive cutoff slider included).",
+    live: "https://hiddenlif.github.io/GeneExpressionModels/",
     repo: "https://github.com/hiddenlif/GeneExpressionModels",
-    kind: "Executed study (PAPER.md)",
+    kind: "Live interactive report + cutoff slider",
   },
   {
     id: "BIO-03",
-    date: "2026-12-26",
-    cats: ["bio"],
+    date: "2026-12-30",
+    cats: ["live", "bio"],
     title: "RNASeqAnalysis",
-    desc: "Donor-held-out immune-cell classification study measuring how gene-selection leakage inflates reported accuracy.",
-    metric: "Using test labels to select 100 genes raised average accuracy from 50.0% to 87.5% in one label-swapping experiment while accuracy stayed at 50.0% in the second dataset.",
-    live: "",
+    desc: "Donor-held-out immune-cell classification study measuring how gene-selection leakage inflates reported accuracy across GSE107011 and GSE60424.",
+    metric: "Using test labels to select 100 genes raised mean accuracy from 50.0% to 87.5% (+37.50 pp) in GSE107011 while staying at 50.0% in GSE60424 (yet jumping +31.25 pp at 10 genes).",
+    live: "https://hiddenlif.github.io/RNASeqAnalysis/",
     repo: "https://github.com/hiddenlif/RNASeqAnalysis",
-    kind: "Executed study (PAPER.md)",
+    kind: "Live interactive report + leakage audit",
   },
   {
     id: "BIO-04",
-    date: "2026-12-26",
-    cats: ["bio"],
+    date: "2026-12-30",
+    cats: ["live", "bio"],
     title: "LabDataReconciliation",
-    desc: "Python command-line tool tracing conflicting lab export revisions back to source rows, paired with a synthetic tie-breaking cost study.",
-    metric: "Reproducible audit-trail CLI and cost comparison for automated conflict resolution.",
-    live: "",
+    desc: "Python command-line tool tracing conflicting lab export revisions back to source rows, paired with a 1,000,000-row and 30-workload tie-breaking cost study.",
+    metric: "Review policy recovered 2,963 extra backlog releases per 10,000 invoices with 0 errors. Automatic ID tie-breaking added 2,203 right and 2,269 wrong releases under frequent disputes.",
+    live: "https://hiddenlif.github.io/LabDataReconciliation/",
     repo: "https://github.com/hiddenlif/LabDataReconciliation",
-    kind: "Executed study (PAPER.md)",
+    kind: "Live interactive report + row audit",
   },
 ];
 
