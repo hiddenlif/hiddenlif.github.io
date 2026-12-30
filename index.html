@@ -233,14 +233,14 @@ const ITEMS = [
   },
   {
     id: "EVAL-03",
-    date: "2026-12-29",
+    date: "2026-12-30",
     cats: ["live", "eval"],
     title: "ReviewBurden-v2",
-    desc: "Open peer-review policy and restraint evaluation across 292 packets drawn from first-round public reviews of BMJ Open, eLife, and F1000Research studies.",
-    metric: "Best Qwen model (14B) solved all three core edits on 5/30 requests (16.7%) vs. 15/30 for a phrase baseline. Forceful tone flipped 15/30 of 7B labels, and 14B abstained 0/22 times when decisive sections were withheld.",
+    desc: "Open peer-review policy and restraint evaluation across 292 packets drawn from first-round public reviews of BMJ Open, eLife, and F1000Research studies, testing 9 models across 24x open-weight scaling (3B to 72B), open-weight 32B reasoning, and commercial frontier APIs.",
+    metric: "Scaling non-reasoning Qwen2.5 24x (3B to 72B) left core triples at 5/30 (16.7%, trailing a 15/30 phrase rule), tone flips at 9/30, and 72B missing-section abstentions at 0/22. Frontier models broke that plateau: Claude Haiku 5.5 hit 94.5% accuracy (22/30 triples, 21/22 abstentions), GPT-5.5 hit 23/30 triples (10 length caps at 2,500 tokens), and Claude Sonnet 5.6 hit 26/30 triples with 0/30 tone flips, 0/30 order flips, and 100.0% quote grounding (7 API refusals on one study).",
     live: "https://hiddenlif.github.io/ReviewBurden-v2/",
     repo: "https://github.com/hiddenlif/ReviewBurden-v2",
-    kind: "Live interactive report + sensitivity checks",
+    kind: "Live interactive report + 9-model scaling",
   },
   {
     id: "EVAL-04",
