@@ -156,14 +156,14 @@
 
   <h1>Evaluation reports, post-training studies, and scientific software</h1>
   <p class="lede">
-    My background is in CAR-T and stem cell therapies, where small boundary shifts change which cells get counted. Each project below pairs reproducible code with frozen test sets, independent graders, and honest error analysis. Ten studies open directly as live interactive reports, alongside two published Inspect AI open-source packages.
+    My background is in CAR-T and stem cell therapies, where small boundary shifts change which cells get counted. Each project below pairs reproducible code with frozen test sets, independent graders, and honest error analysis. Ten studies open directly as live interactive reports, alongside three published open-source evaluation packages.
   </p>
 
   <section class="controls">
     <div class="seg" id="cat-filter">
-      <button data-c="all" class="active">All work (12)</button>
+      <button data-c="all" class="active">All work (13)</button>
       <button data-c="live">Live interactive reports (10)</button>
-      <button data-c="oss">Open-source packages (2)</button>
+      <button data-c="oss">Open-source packages (3)</button>
       <button data-c="eval">Evaluation &amp; safety (4)</button>
       <button data-c="posttrain">Post-training &amp; RL (2)</button>
       <button data-c="bio">Bioinformatics &amp; lab data (4)</button>
@@ -192,9 +192,9 @@ const ITEMS = [
     id: "OSS-01",
     date: "2026-12-30",
     cats: ["oss"],
-    title: "inspect-judge-calibration (PyPI v0.2.1)",
-    desc: "Pure NumPy Inspect AI extension package providing calibrated LLM-as-judge @metric estimators (rogan_gladen, rogan_gladen_ci, ppi_mean for PPI/PPI++, clustered_bootstrap_ci) and paired EvalLog comparison utilities (compare_eval_logs, mcnemar_exact, paired_clustered_bootstrap, holm_bonferroni).",
-    metric: "19/19 tests passing across Python 3.11-3.13 (pytest, ruff, mypy --strict) with GitHub Actions PyPI Trusted Publishing. Submitted to UKGovernmentBEIS/inspect_ai#7754 (automated gate passed); paired live 4,183-sample MedMCQA logs cleanly.",
+    title: "inspect-judge-calibration (PyPI v0.3.0)",
+    desc: "Pure NumPy Inspect AI extension package providing six calibrated LLM-as-judge @metric estimators (rogan_gladen, rogan_gladen_ci, ppi_mean for PPI/PPI++, stratified_rogan_gladen, stratified_ppi_mean, clustered_bootstrap_ci), paired EvalLog comparisons (compare_eval_logs, mcnemar_exact, holm_bonferroni), and saved-log diagnostics (analyze_eval_log_diagnostics).",
+    metric: "81/81 tests passing across Python 3.11-3.13 (pytest, ruff, mypy --strict) with GitHub Actions PyPI Trusted Publishing. Submitted to UKGovernmentBEIS/inspect_ai#7754 (automated gate passed); paired live 4,183-sample MedMCQA logs cleanly.",
     live: "https://pypi.org/project/inspect-judge-calibration/",
     liveLabel: "PyPI package ↗",
     repo: "https://github.com/hiddenlif/inspect-judge-calibration",
@@ -202,6 +202,17 @@ const ITEMS = [
   },
   {
     id: "OSS-02",
+    date: "2026-12-30",
+    cats: ["oss"],
+    title: "eval-preflight (Evaluation Pre-Flight Audit CLI)",
+    desc: "Offline Python library and CLI that audits saved Inspect AI .eval logs and JSONL runs before publishing scores: truncation contamination, cluster-variance inflation, partial-input ablation shortcuts, verbosity bias, score collapse, and dual-grader disagreement.",
+    metric: "99/99 tests passing across Python 3.11-3.13 (pytest, ruff, mypy --strict) with green GitHub Actions CI. Emits deterministic PASS/WARN/FAIL/NOT RUN gates plus JSON and self-contained HTML reports with zero network calls.",
+    live: "",
+    repo: "https://github.com/hiddenlif/eval-preflight",
+    kind: "Open-source CLI + 99 passing tests",
+  },
+  {
+    id: "OSS-03",
     date: "2026-12-30",
     cats: ["oss"],
     title: "inspect-medmcqa (Inspect Evals Register candidate)",
